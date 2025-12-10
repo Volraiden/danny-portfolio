@@ -1,0 +1,847 @@
+@import "tailwindcss";
+
+:root {
+  /* Light palette */
+  --color-bg: #F7F7F8;
+  --color-surface: #E6E6E8;
+  --color-muted: #C9C9CC;
+  --color-text: #2D2D2F;
+  --color-text-secondary: #6B6B6E;
+  --color-accent: #1A1A1B;
+  --color-border: #D4D4D6;
+  --glass-accent: rgba(255, 255, 255, 0.7);
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0a0a0f;
+  --color-surface: #12121a;
+  --color-muted: #2a2a3a;
+  --color-text: #e8eaf6;
+  --color-text-secondary: #9fa8da;
+  --color-accent: #7c4dff;
+  --color-border: #1e1e2e;
+  --glass-accent: rgba(124, 77, 255, 0.15);
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--color-surface) !important;
+}
+
+[data-theme="dark"] .bg-\[E6E6E8\] {
+  background-color: #2b2d36 !important;
+}
+
+[data-theme="dark"] .glass-panel,
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-\[E6E6E8\],
+[data-theme="dark"] .bg-\[C9C9CC\],
+[data-theme="dark"] .bg-amber-50,
+[data-theme="dark"] .bg-\[F7F7F8\] {
+  background: linear-gradient(135deg, rgba(18, 18, 26, 0.9), rgba(10, 10, 15, 0.95)) !important;
+  border-color: rgba(124, 77, 255, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(124, 77, 255, 0.1), 0 0 0 1px rgba(124, 77, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+}
+
+[data-theme="dark"] .border-\[D4D4D6\] {
+  border-color: rgba(124, 77, 255, 0.25) !important;
+}
+
+[data-theme="dark"] .text-\[2D2D2F\] {
+  color: var(--color-text) !important;
+}
+
+[data-theme="dark"] .text-\[6B6B6E\] {
+  color: var(--color-text-secondary) !important;
+}
+
+[data-theme="dark"] .bg-\[C9C9CC\] {
+  background-color: #12121a !important;
+}
+
+[data-theme="dark"] .bg-\[E6E6E8\] {
+  background-color: #1a1a24 !important;
+}
+
+[data-theme="dark"] .bg-\[2D2D2F\],
+[data-theme="dark"] .bg-\[\#2D2D2F\] {
+  background: linear-gradient(135deg, #7c4dff, #5e35b1) !important;
+}
+
+[data-theme="dark"] main,
+[data-theme="dark"] header,
+[data-theme="dark"] footer {
+  position: relative;
+  z-index: 1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Image loading placeholder */
+.image-loading {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-muted) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== SPACE THEME STYLES ===== */
+
+/* Star field container */
+.star-field {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at bottom, #1a1a2e 0%, #0a0a0f 50%, #050508 100%);
+}
+
+/* Individual stars */
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: twinkle ease-in-out infinite;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Some stars with color variations */
+.star:nth-child(3n) {
+  background: #c9d1ff;
+  box-shadow: 0 0 8px 2px rgba(201, 209, 255, 0.4);
+}
+
+.star:nth-child(5n) {
+  background: #ffe4c9;
+  box-shadow: 0 0 8px 2px rgba(255, 228, 201, 0.4);
+}
+
+.star:nth-child(7n) {
+  background: #c9fff4;
+  box-shadow: 0 0 8px 2px rgba(201, 255, 244, 0.3);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Shooting stars */
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), transparent);
+  border-radius: 50%;
+  animation: shooting 8s ease-in-out infinite;
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  left: 0;
+  top: -2px;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8), 0 0 20px 4px rgba(124, 77, 255, 0.5);
+}
+
+@keyframes shooting {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) rotate(-45deg);
+  }
+  5% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0;
+    transform: translateX(300px) translateY(300px) rotate(-45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(300px) translateY(300px) rotate(-45deg);
+  }
+}
+
+/* Nebula effects */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: nebulaPulse 15s ease-in-out infinite;
+}
+
+.nebula-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #7c4dff 0%, transparent 70%);
+  top: 10%;
+  right: -10%;
+  animation-delay: 0s;
+}
+
+.nebula-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #2196f3 0%, transparent 70%);
+  bottom: 20%;
+  left: -5%;
+  animation-delay: -5s;
+}
+
+.nebula-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #e040fb 0%, transparent 70%);
+  top: 50%;
+  left: 40%;
+  animation-delay: -10s;
+}
+
+@keyframes nebulaPulse {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.2;
+    transform: scale(1.1);
+  }
+}
+
+/* Dark mode body background */
+[data-theme="dark"] body {
+  background: #0a0a0f;
+}
+
+/* Ensure content stays above stars */
+[data-theme="dark"] nav,
+[data-theme="dark"] main,
+[data-theme="dark"] footer,
+[data-theme="dark"] header {
+  position: relative;
+  z-index: 10;
+}
+
+/* Dark mode button hover effects */
+[data-theme="dark"] button:hover {
+  box-shadow: 0 0 20px rgba(124, 77, 255, 0.3);
+}
+
+/* Dark mode link accents */
+[data-theme="dark"] a:hover {
+  color: #b388ff;
+}
+
+/* ===== COMPREHENSIVE DARK MODE FIXES ===== */
+
+/* Remove ALL white/light backgrounds in dark mode */
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-\[\#F7F7F8\],
+[data-theme="dark"] .bg-\[\#E6E6E8\],
+[data-theme="dark"] .bg-\[\#D4D4D6\],
+[data-theme="dark"] .bg-\[\#C9C9CC\],
+[data-theme="dark"] .bg-gray-100,
+[data-theme="dark"] .bg-gray-50,
+[data-theme="dark"] .bg-amber-50 {
+  background: transparent !important;
+}
+
+/* Glass panels and cards get subtle dark glass effect */
+[data-theme="dark"] .rounded-2xl,
+[data-theme="dark"] .rounded-xl {
+  background: rgba(18, 18, 26, 0.6) !important;
+  border-color: rgba(124, 77, 255, 0.15) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Reset backgrounds for buttons (they need their own colors) */
+[data-theme="dark"] button.rounded-2xl,
+[data-theme="dark"] button.rounded-xl,
+[data-theme="dark"] a.rounded-2xl,
+[data-theme="dark"] a.rounded-xl {
+  background: inherit;
+  backdrop-filter: none;
+}
+
+/* Primary dark buttons get purple gradient */
+[data-theme="dark"] .bg-\[\#2D2D2F\],
+[data-theme="dark"] .bg-\[\#1A1A1B\] {
+  background: linear-gradient(135deg, #7c4dff 0%, #5e35b1 100%) !important;
+}
+
+/* Secondary/light buttons */
+[data-theme="dark"] button.bg-\[\#E6E6E8\],
+[data-theme="dark"] a.bg-\[\#E6E6E8\],
+[data-theme="dark"] button.bg-\[\#D4D4D6\],
+[data-theme="dark"] a.bg-\[\#D4D4D6\] {
+  background: rgba(124, 77, 255, 0.2) !important;
+  color: #e8eaf6 !important;
+}
+
+[data-theme="dark"] button.bg-\[\#E6E6E8\]:hover,
+[data-theme="dark"] a.bg-\[\#E6E6E8\]:hover,
+[data-theme="dark"] button.bg-\[\#D4D4D6\]:hover,
+[data-theme="dark"] a.bg-\[\#D4D4D6\]:hover {
+  background: rgba(124, 77, 255, 0.35) !important;
+}
+
+/* Hero gradient - make transparent */
+[data-theme="dark"] .bg-gradient-to-b {
+  background: transparent !important;
+}
+
+/* ALL dark text becomes light */
+[data-theme="dark"] .text-\[\#2D2D2F\],
+[data-theme="dark"] .text-\[\#1A1A1B\],
+[data-theme="dark"] .text-black,
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: #e8eaf6 !important;
+}
+
+/* Secondary text */
+[data-theme="dark"] .text-\[\#6B6B6E\],
+[data-theme="dark"] .text-\[\#9A9A9D\],
+[data-theme="dark"] .text-gray-500,
+[data-theme="dark"] .text-gray-600 {
+  color: #9fa8da !important;
+}
+
+/* Muted/placeholder text */
+[data-theme="dark"] .text-\[\#C9C9CC\],
+[data-theme="dark"] .placeholder-\[\#C9C9CC\]::placeholder {
+  color: #6b6b8a !important;
+}
+
+/* Form inputs */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: rgba(18, 18, 26, 0.8) !important;
+  border-color: rgba(124, 77, 255, 0.3) !important;
+  color: #e8eaf6 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #6b6b8a !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: #7c4dff !important;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.3) !important;
+  outline: none !important;
+}
+
+/* Labels */
+[data-theme="dark"] label {
+  color: #e8eaf6 !important;
+}
+
+/* Borders */
+[data-theme="dark"] .border-\[\#D4D4D6\],
+[data-theme="dark"] .border-\[\#E6E6E8\],
+[data-theme="dark"] .border-white\/10,
+[data-theme="dark"] .border-white\/30 {
+  border-color: rgba(124, 77, 255, 0.2) !important;
+}
+
+/* Icon containers */
+[data-theme="dark"] .bg-\[\#D4D4D6\] {
+  background: rgba(124, 77, 255, 0.25) !important;
+}
+
+/* SVG icons in dark mode */
+[data-theme="dark"] svg.text-\[\#2D2D2F\],
+[data-theme="dark"] svg.text-\[\#6B6B6E\] {
+  color: #b388ff !important;
+}
+
+/* Footer specific */
+[data-theme="dark"] footer {
+  background: transparent !important;
+  border-color: rgba(124, 77, 255, 0.15) !important;
+}
+
+[data-theme="dark"] footer .border-t {
+  border-color: rgba(124, 77, 255, 0.15) !important;
+}
+
+/* Navigation header */
+[data-theme="dark"] header {
+  background: rgba(10, 10, 15, 0.85) !important;
+  backdrop-filter: blur(20px);
+  border-color: rgba(124, 77, 255, 0.15) !important;
+}
+
+/* Mobile menu */
+[data-theme="dark"] .border-\[\#D4D4D6\] {
+  border-color: rgba(124, 77, 255, 0.2) !important;
+}
+
+/* Photo cards/image containers - keep some opacity */
+[data-theme="dark"] .aspect-\[4\/3\],
+[data-theme="dark"] .aspect-square {
+  background: rgba(30, 30, 46, 0.5) !important;
+}
+
+/* Section backgrounds that were light - make transparent */
+[data-theme="dark"] section.bg-\[\#E6E6E8\],
+[data-theme="dark"] section.bg-\[\#F7F7F8\],
+[data-theme="dark"] div.bg-\[\#E6E6E8\],
+[data-theme="dark"] div.bg-\[\#F7F7F8\] {
+  background: transparent !important;
+}
+
+/* Contact info boxes and similar containers */
+[data-theme="dark"] .bg-\[\#E6E6E8\].rounded-2xl {
+  background: rgba(18, 18, 26, 0.7) !important;
+  border: 1px solid rgba(124, 77, 255, 0.2) !important;
+}
+
+/* CTA section with dark bg - keep but enhance */
+[data-theme="dark"] .bg-\[\#2D2D2F\].rounded-2xl {
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.3) 0%, rgba(94, 53, 177, 0.3) 100%) !important;
+  border: 1px solid rgba(124, 77, 255, 0.3) !important;
+}
+
+/* White text in CTA stays white */
+[data-theme="dark"] .bg-\[\#2D2D2F\] .text-white {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .bg-\[\#2D2D2F\] .text-white\/70 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Review cards */
+[data-theme="dark"] article.rounded-2xl {
+  background: rgba(18, 18, 26, 0.7) !important;
+  border: 1px solid rgba(124, 77, 255, 0.2) !important;
+}
+
+/* Admin panel specific fixes */
+[data-theme="dark"] .glass-panel {
+  background: rgba(18, 18, 26, 0.85) !important;
+  border: 1px solid rgba(124, 77, 255, 0.2) !important;
+}
+
+/* Shadows - make them purple-tinted */
+[data-theme="dark"] .shadow-sm,
+[data-theme="dark"] .shadow-md,
+[data-theme="dark"] .shadow-lg,
+[data-theme="dark"] .shadow-xl {
+  box-shadow: 0 4px 20px rgba(124, 77, 255, 0.15) !important;
+}
+
+/* Avatar placeholders */
+[data-theme="dark"] .bg-\[\#C9C9CC\].rounded-full,
+[data-theme="dark"] .bg-\[\#D4D4D6\].rounded-full {
+  background: rgba(124, 77, 255, 0.3) !important;
+}
+
+/* Scroll indicator */
+[data-theme="dark"] .text-\[\#C9C9CC\] {
+  color: rgba(124, 77, 255, 0.6) !important;
+}
+
+/* Ensure all divs don't have white bg by default */
+[data-theme="dark"] div {
+  background-color: transparent;
+}
+
+/* But preserve intentional backgrounds */
+[data-theme="dark"] .star-field {
+  background: radial-gradient(ellipse at bottom, #1a1a2e 0%, #0a0a0f 50%, #050508 100%) !important;
+}
+
+/* Strong/bold text in paragraphs */
+[data-theme="dark"] p strong,
+[data-theme="dark"] p b {
+  color: #b388ff !important;
+}
+
+/* List items with check icons */
+[data-theme="dark"] li svg.text-\[\#2D2D2F\] {
+  color: #7c4dff !important;
+}
+
+/* Theme toggle button refinement */
+[data-theme="dark"] button[aria-label="Toggle theme"] {
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.3), rgba(94, 53, 177, 0.2)) !important;
+  border-color: rgba(124, 77, 255, 0.4) !important;
+}
+
+/* Linktree badge in contact */
+[data-theme="dark"] .bg-black.rounded-full {
+  background: #7c4dff !important;
+}
+
+/* File inputs */
+[data-theme="dark"] input[type="file"] {
+  background: rgba(18, 18, 26, 0.5) !important;
+  color: #9fa8da !important;
+}
+
+/* Success/error messages */
+[data-theme="dark"] .text-green-600 {
+  color: #69f0ae !important;
+}
+
+[data-theme="dark"] .text-red-600 {
+  color: #ff5252 !important;
+}
+
+/* Star ratings */
+[data-theme="dark"] .text-yellow-500 {
+  color: #ffd54f !important;
+}
+
+[data-theme="dark"] .text-\[\#f59e0b\] {
+  color: #ffd54f !important;
+}
+
+/* ===== ADMIN PANEL DARK MODE ===== */
+
+/* Admin layout background */
+[data-theme="dark"] .bg-\[\#F7F7F8\].min-h-screen {
+  background: transparent !important;
+}
+
+/* Admin sidebar - keep dark but match space theme */
+[data-theme="dark"] aside.bg-\[\#2D2D2F\] {
+  background: linear-gradient(180deg, #0d0d14 0%, #12121a 100%) !important;
+  border-right: 1px solid rgba(124, 77, 255, 0.15);
+}
+
+/* Admin main content area */
+[data-theme="dark"] .ml-64 {
+  background: transparent !important;
+}
+
+/* Admin page headers */
+[data-theme="dark"] .bg-white.shadow-sm {
+  background: rgba(18, 18, 26, 0.7) !important;
+  border-bottom: 1px solid rgba(124, 77, 255, 0.15) !important;
+  box-shadow: none !important;
+}
+
+/* Admin tables */
+[data-theme="dark"] table {
+  background: transparent !important;
+}
+
+[data-theme="dark"] th {
+  background: rgba(124, 77, 255, 0.1) !important;
+  color: #e8eaf6 !important;
+  border-color: rgba(124, 77, 255, 0.2) !important;
+}
+
+[data-theme="dark"] td {
+  border-color: rgba(124, 77, 255, 0.1) !important;
+  color: #9fa8da !important;
+}
+
+[data-theme="dark"] tr:hover td {
+  background: rgba(124, 77, 255, 0.05) !important;
+}
+
+/* Admin stats cards */
+[data-theme="dark"] .bg-white.rounded-2xl.shadow-sm {
+  background: rgba(18, 18, 26, 0.7) !important;
+  border: 1px solid rgba(124, 77, 255, 0.2) !important;
+}
+
+/* Modal overlays */
+[data-theme="dark"] .bg-black\/50 {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="dark"] .fixed.inset-0.bg-black\/50 + div,
+[data-theme="dark"] .fixed.inset-0 > .bg-white {
+  background: rgba(18, 18, 26, 0.95) !important;
+  border: 1px solid rgba(124, 77, 255, 0.3) !important;
+}
+
+/* Dropdown menus */
+[data-theme="dark"] [role="menu"],
+[data-theme="dark"] [role="listbox"] {
+  background: rgba(18, 18, 26, 0.95) !important;
+  border: 1px solid rgba(124, 77, 255, 0.3) !important;
+}
+
+/* Tab buttons */
+[data-theme="dark"] button[role="tab"] {
+  color: #9fa8da !important;
+}
+
+[data-theme="dark"] button[role="tab"][aria-selected="true"],
+[data-theme="dark"] button[role="tab"]:hover {
+  color: #e8eaf6 !important;
+  background: rgba(124, 77, 255, 0.2) !important;
+}
+
+/* ===== LOGIN PAGE ===== */
+[data-theme="dark"] .bg-\[\#F7F7F8\].min-h-screen.flex {
+  background: transparent !important;
+}
+
+/* ===== ADDITIONAL EDGE CASES ===== */
+
+/* Any remaining white backgrounds */
+[data-theme="dark"] [class*="bg-white"] {
+  background: transparent !important;
+}
+
+/* Preserve white text */
+[data-theme="dark"] .text-white {
+  color: #ffffff !important;
+}
+
+/* Image overlays on hover - keep dark */
+[data-theme="dark"] .group-hover\:bg-\[\#2D2D2F\]\/60 {
+  background: rgba(10, 10, 15, 0.8) !important;
+}
+
+/* Pagination buttons */
+[data-theme="dark"] .bg-\[\#E6E6E8\].text-\[\#2D2D2F\] {
+  background: rgba(124, 77, 255, 0.2) !important;
+  color: #e8eaf6 !important;
+}
+
+/* Empty state text */
+[data-theme="dark"] .col-span-full {
+  color: #9fa8da !important;
+}
+
+/* Tooltips */
+[data-theme="dark"] [role="tooltip"] {
+  background: rgba(18, 18, 26, 0.95) !important;
+  border: 1px solid rgba(124, 77, 255, 0.3) !important;
+  color: #e8eaf6 !important;
+}
+
+/* Focus rings - purple in dark mode */
+[data-theme="dark"] *:focus-visible {
+  outline-color: #7c4dff !important;
+}
+
+[data-theme="dark"] .focus\:ring-\[\#2D2D2F\]:focus {
+  --tw-ring-color: rgba(124, 77, 255, 0.5) !important;
+}
+
+/* Checkbox and radio */
+[data-theme="dark"] input[type="checkbox"],
+[data-theme="dark"] input[type="radio"] {
+  background: rgba(18, 18, 26, 0.8) !important;
+  border-color: rgba(124, 77, 255, 0.4) !important;
+}
+
+[data-theme="dark"] input[type="checkbox"]:checked,
+[data-theme="dark"] input[type="radio"]:checked {
+  background: #7c4dff !important;
+  border-color: #7c4dff !important;
+}
+
+/* Disabled state */
+[data-theme="dark"] :disabled {
+  opacity: 0.5;
+}
+
+/* hr/dividers */
+[data-theme="dark"] hr,
+[data-theme="dark"] .divide-y > * + * {
+  border-color: rgba(124, 77, 255, 0.15) !important;
+}
+
+/* Code blocks */
+[data-theme="dark"] pre,
+[data-theme="dark"] code {
+  background: rgba(18, 18, 26, 0.8) !important;
+  color: #b388ff !important;
+}
+
+/* Badge/pill styles */
+[data-theme="dark"] .bg-green-100 {
+  background: rgba(105, 240, 174, 0.15) !important;
+}
+
+[data-theme="dark"] .text-green-800 {
+  color: #69f0ae !important;
+}
+
+[data-theme="dark"] .bg-red-100 {
+  background: rgba(255, 82, 82, 0.15) !important;
+}
+
+[data-theme="dark"] .text-red-800 {
+  color: #ff5252 !important;
+}
+
+[data-theme="dark"] .bg-yellow-100 {
+  background: rgba(255, 213, 79, 0.15) !important;
+}
+
+[data-theme="dark"] .text-yellow-800 {
+  color: #ffd54f !important;
+}
+
+[data-theme="dark"] .bg-blue-100 {
+  background: rgba(130, 177, 255, 0.15) !important;
+}
+
+[data-theme="dark"] .text-blue-800 {
+  color: #82b1ff !important;
+}
+
+/* Amber/warning colors */
+[data-theme="dark"] .bg-amber-50 {
+  background: rgba(255, 193, 7, 0.1) !important;
+}
+
+[data-theme="dark"] .border-amber-200 {
+  border-color: rgba(255, 193, 7, 0.3) !important;
+}
+
+[data-theme="dark"] .text-amber-600,
+[data-theme="dark"] .text-amber-700,
+[data-theme="dark"] .text-amber-800 {
+  color: #ffc107 !important;
+}
+
+/* Red/error colors for login */
+[data-theme="dark"] .bg-red-50 {
+  background: rgba(255, 82, 82, 0.1) !important;
+}
+
+[data-theme="dark"] .border-red-200 {
+  border-color: rgba(255, 82, 82, 0.3) !important;
+}
+
+/* Gray backgrounds */
+[data-theme="dark"] .bg-gray-100,
+[data-theme="dark"] .hover\:bg-gray-100:hover {
+  background: rgba(124, 77, 255, 0.15) !important;
+}
+
+/* Gradient backgrounds used in hero - make transparent */
+[data-theme="dark"] .from-\[\#F7F7F8\],
+[data-theme="dark"] .via-\[\#F7F7F8\],
+[data-theme="dark"] .to-\[\#E6E6E8\] {
+  --tw-gradient-from: transparent !important;
+  --tw-gradient-via: transparent !important;
+  --tw-gradient-to: transparent !important;
+}
+
+/* ===== FIX SPECIFICITY ISSUES ===== */
+
+/* Ensure main content wrapper doesn't have bg */
+[data-theme="dark"] .min-h-screen {
+  background: transparent !important;
+}
+
+/* Re-apply star-field bg (higher specificity) */
+[data-theme="dark"] div.star-field {
+  background: radial-gradient(ellipse at bottom, #1a1a2e 0%, #0a0a0f 50%, #050508 100%) !important;
+}
+
+/* Navigation link text */
+[data-theme="dark"] nav a {
+  color: #9fa8da;
+}
+
+[data-theme="dark"] nav a:hover,
+[data-theme="dark"] nav a.text-\[\#1A1A1B\] {
+  color: #e8eaf6 !important;
+}
+
+/* Image container placeholders */
+[data-theme="dark"] .bg-\[\#C9C9CC\] {
+  background: rgba(30, 30, 46, 0.6) !important;
+}
+
+/* White/80 backgrounds */
+[data-theme="dark"] .bg-white\/80 {
+  background: rgba(18, 18, 26, 0.8) !important;
+}
+
+/* Border white/10 already handled but reinforce */
+[data-theme="dark"] .border-white\/10 {
+  border-color: rgba(124, 77, 255, 0.2) !important;
+}
+
+/* Opacity backgrounds */
+[data-theme="dark"] .bg-\[var\(--color-bg\)\]\/90 {
+  background: rgba(10, 10, 15, 0.9) !important;
+}

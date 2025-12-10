@@ -1,0 +1,286 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// User roles available in the system.
+enum UserRole {
+  ADMIN
+  EDITOR
+}
+
+/// Supported sizes for derived photo assets.
+enum PhotoVariantSize {
+  ORIGINAL
+  THUMB
+  MEDIUM
+  LARGE
+}
+
+model User {
+  id                  Int                  @id @default(autoincrement())
+  email               String               @unique
+  passwordHash        String
+  displayName         String?
+  role                UserRole             @default(EDITOR)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  sessions            Session[]
+  auditLogs           AuditLog[]
+  createdPhotos       Photo[]              @relation("PhotoCreatedBy")
+  updatedPhotos       Photo[]              @relation("PhotoUpdatedBy")
+  assignedContacts    ContactSubmission[]  @relation("ContactAssignedTo")
+  passwordResetTokens PasswordResetToken[]
+  invites             UserInvite[]         @relation("InviteCreatedBy")
+  acceptedInvites     UserInvite[]         @relation("InviteAcceptedBy")
+  backupSnapshots     BackupSnapshot[]     @relation("BackupCreatedBy")
+  photoCategoryLinks  PhotoCategory[]      @relation("PhotoCategoryAssignedBy")
+  twoFactorSecret     TwoFactorSecret?
+  mediaAssets         MediaAsset[]         @relation("MediaCreatedBy")
+  updatedProfiles     SiteProfile[]        @relation("ProfileUpdatedBy")
+}
+
+model Session {
+  id           Int       @id @default(autoincrement())
+  token        String    @unique
+  userId       Int
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+  lastActiveAt DateTime  @default(now())
+  ipAddress    String?
+  userAgent    String?
+  revokedAt    DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  tokenHash String    @unique
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  usedAt    DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model TwoFactorSecret {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @unique
+  secret    String
+  createdAt DateTime  @default(now())
+  enabledAt DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Photo {
+  id             Int             @id @default(autoincrement())
+  title          String
+  slug           String          @unique
+  description    String?
+  altText        String?
+  exif           Json?
+  published      Boolean         @default(true)
+  featured       Boolean         @default(false)
+  galleryOrder   Int             @default(0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  publishedAt    DateTime?
+  capturedAt     DateTime?
+  location       String?
+  cameraModel    String?
+  lens           String?
+  cameraSettings Json?
+  createdById    Int?
+  updatedById    Int?
+  coverAssetId   Int?            @unique
+  createdBy      User?           @relation("PhotoCreatedBy", fields: [createdById], references: [id])
+  updatedBy      User?           @relation("PhotoUpdatedBy", fields: [updatedById], references: [id])
+  assets         PhotoAsset[]
+  categories     PhotoCategory[]
+  coverAsset     PhotoAsset?     @relation("PhotoCover", fields: [coverAssetId], references: [id])
+
+  @@index([published, galleryOrder])
+}
+
+model PhotoAsset {
+  id        Int              @id @default(autoincrement())
+  photoId   Int
+  size      PhotoVariantSize
+  format    String
+  path      String
+  width     Int?
+  height    Int?
+  byteSize  Int?
+  createdAt DateTime         @default(now())
+  isPrimary Boolean          @default(false)
+  mimeType  String?
+  checksum  String?
+  photo     Photo            @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  coverFor  Photo?           @relation("PhotoCover")
+
+  @@unique([photoId, size, format])
+  @@index([photoId])
+}
+
+model Category {
+  id          Int             @id @default(autoincrement())
+  name        String
+  slug        String          @unique
+  description String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  photos      PhotoCategory[]
+}
+
+model PhotoCategory {
+  photoId        Int
+  categoryId     Int
+  assignedBy     Int?
+  createdAt      DateTime @default(now())
+  photo          Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  category       Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  assignedByUser User?    @relation("PhotoCategoryAssignedBy", fields: [assignedBy], references: [id])
+
+  @@id([photoId, categoryId])
+  @@index([categoryId])
+}
+
+model ContactSubmission {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String
+  subject      String?
+  message      String
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime  @default(now())
+  readAt       DateTime?
+  archivedAt   DateTime?
+  exportId     String?
+  assignedToId Int?
+  destination  String?
+  metadata     Json?
+  assignedTo   User?     @relation("ContactAssignedTo", fields: [assignedToId], references: [id])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int?
+  action     String
+  targetType String
+  targetId   String?
+  metadata   Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model UserInvite {
+  id           Int       @id @default(autoincrement())
+  email        String
+  role         UserRole  @default(EDITOR)
+  tokenHash    String    @unique
+  invitedById  Int?
+  acceptedById Int?
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  invitedBy    User?     @relation("InviteCreatedBy", fields: [invitedById], references: [id])
+  acceptedBy   User?     @relation("InviteAcceptedBy", fields: [acceptedById], references: [id])
+
+  @@index([email])
+  @@index([expiresAt])
+}
+
+model BackupSnapshot {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  notes       String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  createdById Int?
+  createdBy   User?    @relation("BackupCreatedBy", fields: [createdById], references: [id])
+}
+
+model MediaAsset {
+  id               Int          @id @default(autoincrement())
+  key              String       @unique
+  label            String?
+  originalPath     String
+  webpPath         String?
+  thumbPath        String?
+  description      String?
+  altText          String?
+  width            Int?
+  height           Int?
+  byteSize         Int?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  createdById      Int?
+  createdBy        User?        @relation("MediaCreatedBy", fields: [createdById], references: [id])
+  logoFor          SiteProfile? @relation("LogoAsset")
+  profileFor       SiteProfile? @relation("ProfileAsset")
+  avatarForReviews Review[]     @relation("ReviewAvatar")
+}
+
+model SiteProfile {
+  id             Int         @id @default(1)
+  heroTitle      String
+  heroSubtitle   String
+  bio            String
+  contactEmail   String
+  contactPhone   String?
+  location       String?
+  socials        Json?
+  theme          Json?
+  footerLinks    Json?
+  logoAssetId    Int?        @unique
+  profileAssetId Int?        @unique
+  contactFormTo  String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  updatedById    Int?
+  logoAsset      MediaAsset? @relation("LogoAsset", fields: [logoAssetId], references: [id])
+  profileAsset   MediaAsset? @relation("ProfileAsset", fields: [profileAssetId], references: [id])
+  updatedBy      User?       @relation("ProfileUpdatedBy", fields: [updatedById], references: [id])
+
+  @@map("site_profiles")
+}
+
+model DevProject {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  website     String?
+  github      String?
+  createdAt   DateTime @default(now())
+}
+
+model Review {
+  id            Int         @id @default(autoincrement())
+  name          String
+  quote         String
+  rating        Int
+  createdAt     DateTime    @default(now())
+  avatarAssetId Int?
+  avatarAsset   MediaAsset? @relation("ReviewAvatar", fields: [avatarAssetId], references: [id], onDelete: SetNull)
+}
